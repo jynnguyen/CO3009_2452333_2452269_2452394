@@ -135,11 +135,11 @@ void lcd_display_task(void)
         case MODE_TUNING:
 			if (save_notification == NOTIF_SAVED)
 			{
-				snprintf(line1, sizeof(line1), "TUN    SAVED!   ");
+				snprintf(line1, sizeof(line1), "TUN     SAVED!  ");
 			}
-			else if (save_notification == NOTIF_SYNCED)
+			else if (save_notification == NOTIF_ERROR)
 			{
-				snprintf(line1, sizeof(line1), "TUN Saved&Synced");
+				snprintf(line1, sizeof(line1), "TUN     ERROR!  ");
 			}
 			else
 			{

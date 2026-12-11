@@ -36,7 +36,7 @@ typedef enum
 {
     NOTIF_NONE = 0,
     NOTIF_SAVED,
-    NOTIF_SYNCED
+    NOTIF_ERROR
 } SaveNotification;
 
 typedef enum

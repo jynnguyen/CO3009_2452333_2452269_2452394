@@ -66,7 +66,7 @@ void fsm_tuning_run(void)
 
         if (tuning_select == TUNE_RED)
         {
-            if (temp_red < 99) temp_red++; else temp_red = 2;
+            if (temp_red < 99) temp_red++; else temp_red = 1;
         }
         else if (tuning_select == TUNE_AMBER)
         {
@@ -84,7 +84,7 @@ void fsm_tuning_run(void)
 
         if (tuning_select == TUNE_RED)
         {
-            if (temp_red > 2) temp_red--; else temp_red = 99;
+            if (temp_red > 1) temp_red--; else temp_red = 99;
         }
         else if (tuning_select == TUNE_AMBER)
         {
@@ -98,38 +98,18 @@ void fsm_tuning_run(void)
 
     if (button_is_pressed(BTN_INDEX_USER))
     {
-        if (temp_red == (temp_amber + temp_green))
-        {
-            save_notification = NOTIF_SAVED;
-        }
-        else if(tuning_select == TUNE_RED)
-        {
-
-        	if(temp_red - temp_amber >= 1)
-        		temp_green = temp_red - temp_amber;
-        	else
-        	{
-        		temp_green = 1;
-        		temp_amber = temp_red - temp_green;
-        	}
-        	save_notification = NOTIF_SYNCED;
-        }
-        else if(tuning_select == TUNE_AMBER || tuning_select == TUNE_GREEN)
-        {
-        	temp_red = temp_amber + temp_green;
-        	save_notification = NOTIF_SYNCED;
-        }
-        else
-        {
-            temp_red = temp_amber + temp_green;
-            save_notification = NOTIF_SYNCED;
-        }
-
-
-
-        time_red = temp_red;
-        time_amber = temp_amber;
-        time_green = temp_green;
+    	if(temp_red == temp_amber + temp_green)
+    	{
+		save_notification = NOTIF_SAVED;
+		if (tuning_select == TUNE_RED)
+			time_red = temp_red;
+		else if (tuning_select == TUNE_AMBER)
+			time_amber = temp_amber;
+		else if (tuning_select == TUNE_GREEN)
+			time_green = temp_green;
+    	}
+    	else
+    		save_notification = NOTIF_ERROR;
 
         setTimer(TIMER_TIMEOUT, 1000);
     }
@@ -141,14 +121,16 @@ void fsm_tuning_run(void)
 
     if (button_is_pressed(BTN_INDEX_1))
     {
-        save_notification = NOTIF_NONE;
-
         if (time_red != (time_amber + time_green))
         {
-            time_red = time_amber + time_green;
+        	save_notification = NOTIF_ERROR;
+        	setTimer(TIMER_TIMEOUT, 1000);
         }
-
-        system_mode = MODE_AUTO;
-        fsm_automatic_init();
+        else {
+        	save_notification = NOTIF_NONE;
+            system_mode = MODE_AUTO;
+            fsm_automatic_init();
+            setTimer(TIMER_TIMEOUT, 1000);
+        }
     }
 }
